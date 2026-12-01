@@ -8,8 +8,8 @@
   "top_a": 0,
   "min_p": 0,
   "repetition_penalty": 1.05,
-  "openai_max_context": 200000,
-  "openai_max_tokens": 1200,
+  "openai_max_context": 64000,
+  "openai_max_tokens": 8000,
   "wrap_in_quotes": false,
   "names_behavior": 1,
   "send_if_empty": "",
@@ -18,7 +18,7 @@
       "identifier": "len_one",
       "name": "字数",
       "enabled": true,
-      "content": "本次以不少于 2000 字来记叙这段剧情。\n段落怎么分由你判断：该长则长、该断则断，读起来顺就好；对白单独成段。\n写不够时加对话回合、动作细节、旁观者反应，不要用「后来」「第二天」这类概括句带过。\n没写满之前不要写结局。",
+      "content": "本次不少于 2000 字。\n段落怎么分由你判断，对白单独成段。\n写到 2000 字之前不要收尾；不够就加对话回合、动作细节、旁观者反应。\n不要用「后来」「第二天」这类概括句。",
       "role": "system",
       "system_prompt": true,
       "marker": false
@@ -2209,5 +2209,6 @@
       ]
     }
   ],
-  "extensions": {}
+  "extensions": {},
+  "max_context_unlocked": true
 }
