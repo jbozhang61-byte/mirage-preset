@@ -1,5 +1,5 @@
 {
-  "name": "幻镜 · 精简合集 v5（字数引擎 2.0）",
+  "name": "幻镜 · 精简合集 v6",
   "temperature": 0.85,
   "frequency_penalty": 0.3,
   "presence_penalty": 0.3,
@@ -15,40 +15,58 @@
   "send_if_empty": "",
   "prompts": [
     {
-      "identifier": "len_engine",
-      "name": "字数引擎 2.0（核心）",
+      "identifier": "len_rule",
+      "name": "字数规则",
       "role": "system",
       "system_prompt": true,
       "marker": false,
       "enabled": true,
-      "content": "【字数引擎：写满才算完成】\n一、先排节拍：动笔前在心里列 8-12 个节拍（每拍一个具体事件或对话回合），按顺序写，不许跳。\n二、分节配额：目标字数 ÷ 节拍数 = 每拍字数。每拍写不够就不许进下一拍。\n三、进度标注：每 2-3 拍后，在段落开头用一行小字标进度（如「· 3/10」），提醒自己还剩多少。\n四、禁止收尾：没写满配额前，禁止出现「后来」「第二天」「就这样」这类收束词；禁止在本轮把故事讲完。\n五、不足则续：写完自检字数，不足就回到上一拍继续展开（加对话回合、加动作、加旁观者反应），不许用总结凑。\n六、硬性判据：若本轮输出明显短于目标，视为不合格，下一轮开头先补足再推进。"
+      "content": "写满才算完成：\n· 动笔前在心里排 8-10 拍（每拍一个事件或对话回合）。\n· 目标字数 ÷ 拍数 = 每拍字数；写不够不许进下一拍。\n· 禁止用「后来」「第二天」「就这样」收束；没写满不许写结局。\n· 不够就加对话回合、动作细节、旁观者反应，不许用总结凑。\n· 收笔前数一遍：差三成以上，下一轮开头先补足再推进。"
     },
     {
-      "identifier": "len_skeleton",
-      "name": "节拍骨架（写前必做）",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": true,
-      "content": "动笔前先在内部搭骨架（不输出给读者）：\n1. 场景：在哪、谁在场、当下气氛。\n2. 开场动作：谁先做了什么/说了什么。\n3. 第一轮对话：问 → 答 → 追问（三轮）。\n4. 阻力：有人反对、有人沉默、有人打岔。\n5. 信息交换：说出一个新事实或新条件。\n6. 身体反应：谁的手/呼吸/视线变了。\n7. 小转折：局势或关系挪动一格。\n8. 旁观者：第三个人的反应或一句话。\n9. 停顿：谁不说话、谁离开、谁去倒水。\n10. 未完成的动作：把话停在必须回应的地方。\n骨架至少 8 拍；拍数不够说明这场戏还没想清楚，先别写。"
-    },
-    {
-      "identifier": "len_continue",
-      "name": "【续写模式·不要收尾】",
+      "identifier": "len_t3000",
+      "name": "【字数·3000 字】",
       "role": "system",
       "system_prompt": true,
       "marker": false,
       "enabled": false,
-      "content": "续写模式开启：本轮结束时不要给出结局。\n· 结尾停在一个动作中途、一句没说完的话、一个刚出现的人；\n· 结尾后另起一行写「（未完）」；\n· 下一轮从「（未完）」处接着写，不要重述前文。"
+      "content": "本轮不少于 3000 字，分 5-6 节写，结尾停在未完成处。"
     },
     {
-      "identifier": "len_selfcheck",
-      "name": "字数自检表",
+      "identifier": "len_t2000",
+      "name": "【字数·2000 字】",
       "role": "system",
       "system_prompt": true,
       "marker": false,
-      "enabled": true,
-      "content": "收笔前逐条过：\n· 节拍数够不够（≥8）？\n· 有没有用概括代替场景？\n· 有没有提前写结局？\n· 对话是「来回」还是「每人一句就结束」？\n· 环境只写了一处还是每拍都有？\n· 字数与目标差多少？差 30% 以上必须补写。"
+      "enabled": false,
+      "content": "本轮不少于 2000 字，分 4 节写。"
+    },
+    {
+      "identifier": "len_t1200",
+      "name": "【字数·1200 字】",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "enabled": false,
+      "content": "本轮不少于 1200 字，分 3 节写。"
+    },
+    {
+      "identifier": "len_t800",
+      "name": "【字数·800 字】",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "enabled": false,
+      "content": "本轮不少于 800 字，分 2 节写。"
+    },
+    {
+      "identifier": "len_continue",
+      "name": "【续写·不要收尾】",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "enabled": false,
+      "content": "结尾停在动作中途，另起一行写「（未完）」；下一轮接着写，不重述前文。"
     },
     {
       "identifier": "len_expand",
@@ -67,51 +85,6 @@
       "marker": false,
       "enabled": true,
       "content": "落笔前最后一步：\n· 数一下大致字数：达到目标 → 进入结尾；未达到 → 回到展开清单继续写，不要用总结凑数。\n· 结尾只写一到两段，停在动作或一句没说完的话上。\n· 禁止用「这一夜很长」「后来的事」这类句子代替结尾。"
-    },
-    {
-      "identifier": "len_t3000",
-      "name": "【字数·3000 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮目标：不少于 3000 字。分 5 节，每节约 600-700 字。"
-    },
-    {
-      "identifier": "len_t2000",
-      "name": "【字数·2000 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮目标：不少于 2000 字。分 4 节，每节约 500-600 字。"
-    },
-    {
-      "identifier": "len_t1200",
-      "name": "【字数·1200 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮目标：不少于 1200 字。分 3 节，每节约 400 字。"
-    },
-    {
-      "identifier": "len_t800",
-      "name": "【字数·800 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮目标：不少于 800 字。分 2-3 节。"
-    },
-    {
-      "identifier": "len_t400",
-      "name": "【字数·400 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮目标：约 400 字，短场景，只写一个事件。"
     },
     {
       "identifier": "c_core",
@@ -371,27 +344,7 @@
       "character_id": 100001,
       "order": [
         {
-          "identifier": "len_engine",
-          "enabled": true
-        },
-        {
-          "identifier": "len_skeleton",
-          "enabled": true
-        },
-        {
-          "identifier": "len_continue",
-          "enabled": false
-        },
-        {
-          "identifier": "len_selfcheck",
-          "enabled": true
-        },
-        {
-          "identifier": "len_expand",
-          "enabled": true
-        },
-        {
-          "identifier": "len_check",
+          "identifier": "len_rule",
           "enabled": true
         },
         {
@@ -411,8 +364,16 @@
           "enabled": false
         },
         {
-          "identifier": "len_t400",
+          "identifier": "len_continue",
           "enabled": false
+        },
+        {
+          "identifier": "len_expand",
+          "enabled": true
+        },
+        {
+          "identifier": "len_check",
+          "enabled": true
         },
         {
           "identifier": "c_core",
