@@ -1,5 +1,5 @@
 {
-  "name": "幻镜 · DeepSeek 标准版 v22",
+  "name": "幻镜 · DeepSeek 标准版 v24",
   "temperature": 0.85,
   "frequency_penalty": 0.35,
   "presence_penalty": 0.3,
@@ -14,42 +14,6 @@
   "names_behavior": 1,
   "send_if_empty": "",
   "prompts": [
-    {
-      "identifier": "inner_note",
-      "name": "内心话（说明）",
-      "enabled": true,
-      "content": "【内心话：两种格式选一个】\n预设里有两份内心话规则，只能开一个：\n· 「内心话·括号版」（默认开）：形如（她没看我。），不依赖前端渲染。\n· 「内心话·折叠版」：<details> 折叠块，需要酒馆前端支持 HTML。\n同时开两个会打架。",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "inner_bracket",
-      "name": "内心话·括号版",
-      "enabled": true,
-      "content": "【内心话·括号版】\n在剧情中自然穿插角色的内心活动，不做频率要求，该有的时候有。\n格式：用全角括号紧跟在动作后面，例如：（她没看我。）（其实我在看）\n一到两句，口语，可以没说完。\n不要用来解释剧情、复述前文、替别人说话。",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "inner_fold",
-      "name": "内心话·折叠版",
-      "enabled": false,
-      "content": "【内心话·折叠版】\n在剧情中自然穿插角色的内心活动，不做频率要求。\n格式：\n<details><summary>内心 · 角色名</summary>\n一到两句心里话，口语，可以没说完。\n</details>\n放在动作或对白之后；不要用来解释剧情、复述前文、替别人说话。",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "format_style",
-      "name": "【输出排版·轻前端】",
-      "enabled": false,
-      "content": "【输出排版·轻前端】（可选）\n开启后，用这些容器包裹对应内容，方便酒馆渲染：\n· 场景/环境：<div class=\"mz-scene\">一句话环境</div>\n· 叙述/动作：<div class=\"mz-narr\">正文段落</div>\n· 对白：<div class=\"mz-line\">「……」</div>\n· 内心话（若开折叠版）：<details class=\"mz-inner\"><summary>内心</summary>内容</details>\n· 分隔：<div class=\"mz-sep\">· · ·</div>\n规则：\n· 每个容器只包一段内容，不要嵌套超过两层。\n· 不要加 style 属性，样式由 CSS 控制。\n· 关闭本条目时，输出纯文本，不带任何标签。",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false
-    },
     {
       "identifier": "len_one",
       "name": "字数",
@@ -389,30 +353,6 @@
       "marker": false
     },
     {
-      "identifier": "inner_layers",
-      "name": "66 内心话 · 两层",
-      "role": "system",
-      "content": "每个角色有两层：\n· 表层：掩饰用的想法，通常是解释、开脱、假装不在意。\n· 真层：不肯承认的那句，通常更短、更硬、更疼。\n默认只写表层；真层只在被戳到、快失控、或事后独处时才露一句。\n两层之间必须有落差，没有落差就不是真人。",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "inner_format",
-      "name": "67 内心话 · 格式",
-      "role": "system",
-      "content": "默认用括号紧跟在动作后面，不单独成段：\n（她没看我。）（其实我在看）\n可选模式：\n· 文中穿插：紧贴动作，最自然，默认。\n· 文末面板：每段结尾集中列 2-3 行，适合多角色。\n· 关闭：只在用户要求时使用。\n同一段里只用一种模式，不混用。",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "inner_forbid",
-      "name": "68 内心话 · 禁止",
-      "role": "system",
-      "content": "禁止：\n· 用内心话解释设定或补背景；\n· 用内心话替用户说话或猜用户心思（只能猜「他好像」，不能确定）；\n· 用内心话总结刚刚发生的事；\n· 用内心话抒情（「命运真是…」）；\n· 连续两段写同一种情绪。\n内心话是漏出来的，不是讲出来的。",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
       "identifier": "craft_goal",
       "name": "技法 · 场景目标",
       "role": "system",
@@ -631,22 +571,6 @@
       "name": "技法 · 未说出口的收尾",
       "role": "system",
       "content": "一段回复最好的结尾，是那句没说出口的话：\n· 她张了张嘴，最后说「没什么」。\n· 他把手机放下，屏幕还亮着。\n· 灯关了，两个人都没动。\n不要用总结句（「这一刻，什么都变了」）。\n结尾停在动作或物件上，让读者自己补那句话。",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "inner_action",
-      "name": "69 内心话 · 与动作的关系",
-      "role": "system",
-      "content": "先动作，后内心，或者只有动作、没有内心。\n顺序：动作 → 身体反应 → 内心话。\n例：她把杯子放下 → 手指在杯沿停了一下 → （刚才那句话说得太满了）。\n如果一句内心话说完，接下来没有动作接住它，就删掉这句。",
-      "system_prompt": true,
-      "marker": false
-    },
-    {
-      "identifier": "inner_arc",
-      "name": "70 内心话 · 固定心结",
-      "role": "system",
-      "content": "每个主要角色有一个固定心结，反复出现但每次表现不同：\n· 怕被丢下的人，会反复确认「你还在吗」；\n· 曾经被否定的人，会在被夸时先僵一下；\n· 习惯照顾别人的人，被照顾时会手足无措。\n心结不解释来源，只用行为体现；同一句内心话不能重复两次，但同一种怕可以换着说法出现。",
       "system_prompt": true,
       "marker": false
     },
@@ -1587,22 +1511,6 @@
       "character_id": 100001,
       "order": [
         {
-          "identifier": "inner_note",
-          "enabled": true
-        },
-        {
-          "identifier": "inner_bracket",
-          "enabled": true
-        },
-        {
-          "identifier": "inner_fold",
-          "enabled": false
-        },
-        {
-          "identifier": "format_style",
-          "enabled": false
-        },
-        {
           "identifier": "len_one",
           "enabled": true
         },
@@ -1767,18 +1675,6 @@
           "enabled": true
         },
         {
-          "identifier": "inner_layers",
-          "enabled": true
-        },
-        {
-          "identifier": "inner_format",
-          "enabled": true
-        },
-        {
-          "identifier": "inner_forbid",
-          "enabled": true
-        },
-        {
           "identifier": "craft_goal",
           "enabled": true
         },
@@ -1884,14 +1780,6 @@
         },
         {
           "identifier": "craft_unspoken_end",
-          "enabled": true
-        },
-        {
-          "identifier": "inner_action",
-          "enabled": true
-        },
-        {
-          "identifier": "inner_arc",
           "enabled": true
         },
         {
