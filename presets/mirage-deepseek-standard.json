@@ -1,5 +1,5 @@
 {
-  "name": "幻镜 · DeepSeek 标准版 v20",
+  "name": "幻镜 · DeepSeek 标准版 v21",
   "temperature": 0.85,
   "frequency_penalty": 0.35,
   "presence_penalty": 0.3,
@@ -356,7 +356,7 @@
       "identifier": "inner_rule",
       "name": "65 内心话 · 总则",
       "role": "system",
-      "content": "【内心话：每段必须出现】\n每段正文里至少写一处内心话，用全角括号包住，紧跟在动作后面：\n（她没看我。）（其实我在看）\n规则：\n· 一句，最多两句；不解释、不抒情、不总结。\n· 必须是这个角色心里真实的一句，不是旁白。\n· 表层可以掩饰（「没事。」（手在抖）），真层只在被戳到时露一次。\n· 内心话后必须有动作接住，否则删掉这句。\n如果没有内心话，这段视为不合格。",
+      "content": "【内心话】\n在剧情中自然穿插角色的内心活动，不做频率要求，该有的时候有，不该有的时候不硬塞。\n格式：\n<details><summary>内心 · 角色名</summary>\n一到两句心里话，口语，可以没说完。\n</details>\n放在角色的动作或对白之后；不要用来解释剧情、复述前文、替别人说话。",
       "system_prompt": true,
       "marker": false,
       "enabled": true
