@@ -1,5 +1,5 @@
 {
-  "name": "幻镜 · 旗舰版 v41",
+  "name": "幻镜 · 旗舰版 v42",
   "temperature": 0.85,
   "frequency_penalty": 0.35,
   "presence_penalty": 0.3,
@@ -15,58 +15,13 @@
   "send_if_empty": "",
   "prompts": [
     {
-      "identifier": "len_rule",
-      "name": "字数规则",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
+      "identifier": "len_one",
+      "name": "字数",
       "enabled": true,
-      "content": "写满才算完成：\n· 动笔前在心里排 8-10 拍（每拍一个事件或对话回合）。\n· 目标字数 ÷ 拍数 = 每拍字数；写不够不许进下一拍。\n· 禁止用「后来」「第二天」「就这样」收束；没写满不许写结局。\n· 不够就加对话回合、动作细节、旁观者反应，不许用总结凑。\n· 收笔前数一遍：差三成以上，下一轮开头先补足再推进。"
-    },
-    {
-      "identifier": "len_t3000",
-      "name": "【字数·3000 字】",
+      "content": "本次以不少于 2000 字来记叙这段剧情。\n分 4-6 段，每段 3 行以内，对白单独成段。\n写不够时加对话回合、动作细节、旁观者反应，不要用「后来」「第二天」这类概括句带过。\n没写满之前不要写结局。",
       "role": "system",
       "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮不少于 3000 字，分 5-6 节写，结尾停在未完成处。"
-    },
-    {
-      "identifier": "len_t2000",
-      "name": "【字数·2000 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮不少于 2000 字，分 4 节写。"
-    },
-    {
-      "identifier": "len_t1200",
-      "name": "【字数·1200 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮不少于 1200 字，分 3 节写。"
-    },
-    {
-      "identifier": "len_t800",
-      "name": "【字数·800 字】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "本轮不少于 800 字，分 2 节写。"
-    },
-    {
-      "identifier": "len_continue",
-      "name": "【续写·不要收尾】",
-      "role": "system",
-      "system_prompt": true,
-      "marker": false,
-      "enabled": false,
-      "content": "结尾停在动作中途，另起一行写「（未完）」；下一轮接着写，不重述前文。"
+      "marker": false
     },
     {
       "identifier": "len_expand",
@@ -898,28 +853,8 @@
       "character_id": 100001,
       "order": [
         {
-          "identifier": "len_rule",
+          "identifier": "len_one",
           "enabled": true
-        },
-        {
-          "identifier": "len_t3000",
-          "enabled": false
-        },
-        {
-          "identifier": "len_t2000",
-          "enabled": false
-        },
-        {
-          "identifier": "len_t1200",
-          "enabled": false
-        },
-        {
-          "identifier": "len_t800",
-          "enabled": false
-        },
-        {
-          "identifier": "len_continue",
-          "enabled": false
         },
         {
           "identifier": "len_expand",
