@@ -1,0 +1,58 @@
+/* 幻镜预设 · 轻排版 CSS
+   用法：酒馆 → 用户设置 → 自定义 CSS → 粘贴保存 */
+
+.mz-scene {
+  display: block;
+  margin: 10px 0 6px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(150, 150, 170, .45);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9a9aa8;
+  letter-spacing: .02em;
+}
+
+.mz-narr {
+  display: block;
+  margin: 6px 0;
+  line-height: 1.8;
+  color: var(--SmartThemeBodyColor, #e8e8ee);
+}
+
+.mz-line {
+  display: block;
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .05);
+  line-height: 1.7;
+}
+
+.mz-line::marker { content: none; }
+
+.mz-inner {
+  display: block;
+  margin: 6px 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(120, 130, 200, .10);
+  font-size: 13px;
+  color: #b9b9cc;
+  font-style: italic;
+}
+
+.mz-inner summary {
+  cursor: pointer;
+  font-style: normal;
+  font-size: 12px;
+  opacity: .7;
+  outline: none;
+}
+
+.mz-sep {
+  margin: 14px 0;
+  text-align: center;
+  color: rgba(180, 180, 200, .5);
+  letter-spacing: .4em;
+  font-size: 12px;
+}
