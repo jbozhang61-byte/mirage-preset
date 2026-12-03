@@ -18,7 +18,7 @@
       "identifier": "len_one",
       "name": "字数",
       "enabled": true,
-      "content": "本次不少于 2000 字。\n段落怎么分由你判断，对白单独成段。\n写到 2000 字之前不要收尾；不够就加对话回合、动作细节、旁观者反应。\n不要用「后来」「第二天」这类概括句。",
+      "content": "本次以不少于 2000 字来记叙。",
       "role": "system",
       "system_prompt": true,
       "marker": false

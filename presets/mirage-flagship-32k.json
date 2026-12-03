@@ -18,7 +18,7 @@
       "identifier": "len_one",
       "name": "字数",
       "enabled": true,
-      "content": "本次以不少于 2000 字来记叙这段剧情。\n段落怎么分由你判断：该长则长、该断则断，读起来顺就好；对白单独成段。\n写不够时加对话回合、动作细节、旁观者反应，不要用「后来」「第二天」这类概括句带过。\n没写满之前不要写结局。",
+      "content": "本次以不少于 2000 字来记叙。",
       "role": "system",
       "system_prompt": true,
       "marker": false
